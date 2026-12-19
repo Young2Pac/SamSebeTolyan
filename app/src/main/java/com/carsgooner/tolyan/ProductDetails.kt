@@ -247,19 +247,80 @@ fun ProductDetails(
             }
         }
 
-        Text(
+                Text(
             "Дегустация: " + SimpleDateFormat(
                 "dd MMMM yyyy", Locale.getDefault()
             ).format(Date(product.createdAt)),
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             fontSize = 13.sp
         )
-        Row(
-            Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
+
+        OutlinedButton(
+            onClick = {
+                val shareText = buildString {
+                    appendLine("${cat?.emoji ?: "📦"} ${product.name}")
+
+                    if (product.brand.isNotBlank()) {
+                        appendLine("🏷️ ${product.brand}")
+                    }
+
+                    appendLine()
+                    appendLine("⭐ Оценка: ${product.rating}/10")
+
+                    product.price?.let { price ->
+                        val formattedPrice = java.text.DecimalFormat(
+                            "0.##"
+                        ).format(price)
+                        appendLine("💰 Цена: $formattedPrice ₽")
+                    }
+
+                    if (product.store.isNotBlank()) {
+                        appendLine("🏪 Магазин: ${product.store}")
+                    }
+
+                    if (product.comment.isNotBlank()) {
+                        appendLine()
+                        appendLine("💬 Мой отзыв:")
+                        appendLine(product.comment.trim())
+                    }
+
+                    appendLine()
+
+                    val statusEmoji = when (product.repurchase) {
+                        "YES" -> "✅"
+                        "NO" -> "❌"
+                        else -> "🤔"
+                    }
+
+                    val statusText = RepurchaseStatus
+                        .fromName(product.repurchase).title
+
+                    append("$statusEmoji $statusText")
+                }
+
+                val shareIntent = Intent(Intent.ACTION_SEND).apply {
+                    type = "text/plain"
+                    putExtra(Intent.EXTRA_TEXT, shareText)
+                }
+
+                context.startActivity(
+                    Intent.createChooser(
+                        shareIntent,
+                        "Поделиться отзывом"
+                    )
+                )
+            },
+            modifier = Modifier.fillMaxWidth().height(52.dp),
+            shape = RoundedCornerShape(16.dp)
         ) {
-            Button(
-                onClick = onEdit,
+            Icon(Icons.Default.Share, null)
+            Spacer(Modifier.width(8.dp))
+            Text(
+                "Поделиться отзывом",
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 16.sp
+            )
+        }
 
         Row(
             Modifier.fillMaxWidth(),
@@ -274,7 +335,6 @@ fun ProductDetails(
                 Spacer(Modifier.width(8.dp))
                 Text("Редактировать")
             }
-
             OutlinedButton(
                 onClick = { confirmDelete = true },
                 modifier = Modifier.height(52.dp),
