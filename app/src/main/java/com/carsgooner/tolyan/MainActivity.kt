@@ -315,3 +315,191 @@ fun DiaryApp(
                                                 Text(
                                                     "★ $n",
                                                     color = ratingColor(n),
+                                                    fontWeight = FontWeight.Bold
+                                                )
+                                            }
+                                        )
+                                    }
+                                }
+
+                                Text(
+                                    "Записей: ${filtered.size}",
+                                    color = MaterialTheme.colorScheme
+                                        .onSurfaceVariant,
+                                    modifier = Modifier.padding(vertical = 8.dp)
+                                )
+
+                                if (filtered.isEmpty()) {
+                                    Box(
+                                        Modifier.fillMaxSize(),
+                                        contentAlignment = Alignment.Center
+                                    ) {
+                                        Text(
+                                            if (products.isEmpty())
+                                                "Добавь первый продукт кнопкой +"
+                                            else "Ничего не найдено"
+                                        )
+                                    }
+                                }
+
+                                LazyColumn(
+                                    verticalArrangement =
+                                        Arrangement.spacedBy(10.dp),
+                                    contentPadding =
+                                        PaddingValues(bottom = 100.dp)
+                                ) {
+                                    items(filtered, key = { it.id }) { p ->
+                                        ProductCard(
+                                            p,
+                                            categories.find {
+                                                it.id == p.categoryId
+                                            },
+                                            prefs,
+                                            p.id == selected,
+                                            onClick = { selected = p.id },
+                                            onFavorite = {
+                                                scope.launch {
+                                                    dao.upsertProduct(
+                                                        p.copy(
+                                                            isFavorite =
+                                                                !p.isFavorite
+                                                        )
+                                                    )
+                                                }
+                                            }
+                                        )
+                                    }
+                                }
+                            }
+                        }
+
+                        if (wide) VerticalDivider()
+
+                        if (wide || current != null) {
+                            Box(
+                                Modifier.weight(1f).fillMaxHeight(),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                if (current != null) {
+                                    ProductDetails(
+                                        current,
+                                        categories,
+                                        dao,
+                                        prefs,
+                                        onEdit = { editing = true },
+                                        onClose = { selected = 0L }
+                                    )
+                                } else {
+                                    Text("Выбери продукт из дневника")
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun ProductCard(
+    p: ProductEntity,
+    category: CategoryEntity?,
+    prefs: AppSettings,
+    selected: Boolean,
+    onClick: () -> Unit,
+    onFavorite: () -> Unit
+) {
+    Card(
+        onClick = onClick,
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(20.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = if (selected)
+                MaterialTheme.colorScheme.primaryContainer
+            else MaterialTheme.colorScheme.surfaceContainer
+        )
+    ) {
+        Row(
+            Modifier.padding(12.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            if (prefs.showPhotos) {
+                Box(
+                    Modifier.size(if (prefs.compactCards) 52.dp else 76.dp)
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(MaterialTheme.colorScheme.surfaceVariant),
+                    contentAlignment = Alignment.Center
+                ) {
+                    if (p.photoPath != null) {
+                        AsyncImage(
+                            model = File(p.photoPath),
+                            contentDescription = p.name,
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier.fillMaxSize()
+                        )
+                    } else {
+                        Text(category?.emoji ?: "📦", fontSize = 28.sp)
+                    }
+                }
+                Spacer(Modifier.width(12.dp))
+            }
+
+            Column(Modifier.weight(1f)) {
+                Text(
+                    p.name,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 17.sp,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
+                )
+
+                Text(
+                    category?.name ?: "Другое",
+                    fontSize = 12.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+
+                if (!prefs.compactCards && p.comment.isNotBlank()) {
+                 Text(
+    formatComment(
+        p.comment,
+        p.spansJson,
+        MaterialTheme.colorScheme.surface.luminance() < 0.5f,
+        prefs.autoHighlight
+    ),
+    maxLines = 2,
+    fontSize = 13.sp,
+    overflow = TextOverflow.Ellipsis
+)
+                }
+
+                Text(
+                    RepurchaseStatus.fromName(p.repurchase).title,
+                    color = repurchaseColor(p.repurchase),
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.SemiBold
+                )
+            }
+
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Text(
+                    "${p.rating}/10",
+                    color = ratingColor(p.rating),
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 17.sp
+                )
+
+                IconButton(onClick = onFavorite) {
+                    Icon(
+                        if (p.isFavorite) Icons.Default.Favorite
+                        else Icons.Default.FavoriteBorder,
+                        contentDescription = "Избранное",
+                        tint = if (p.isFavorite) Color(0xFFFF647C)
+                        else MaterialTheme.colorScheme.outline
+                    )
+                }
+            }
+        }
+    }
+}
