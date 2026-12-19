@@ -1,0 +1,96 @@
+name: Генерация иконки приложения
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  icons:
+    name: Генерация адаптивной иконки
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+
+    steps:
+      - name: Загрузка исходного кода
+        uses: actions/checkout@v4
+
+      - name: Поиск исходной картинки
+        id: src
+        run: |
+          if [ -f source.png ]; then
+            echo "path=source.png" >> "$GITHUB_OUTPUT"
+          elif [ -f source.jpg ]; then
+            echo "path=source.jpg" >> "$GITHUB_OUTPUT"
+          elif [ -f source.jpeg ]; then
+            echo "path=source.jpeg" >> "$GITHUB_OUTPUT"
+          else
+            echo "::error::Положи картинку в корень репозитория с именем source.png или source.jpg"
+            exit 1
+          fi
+
+      - name: Установка ImageMagick
+        run: sudo apt-get update && sudo apt-get install -y imagemagick
+
+      - name: Генерация иконок
+        env:
+          SRC: ${{ steps.src.outputs.path }}
+        run: |
+          set -e
+          RES="app/src/main/res"
+
+          rm -f "$RES"/mipmap-*/ic_launcher*.webp
+          rm -f "$RES"/mipmap-*/ic_launcher*.png
+
+          for dpi in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
+            mkdir -p "$RES/mipmap-$dpi"
+          done
+          mkdir -p "$RES/mipmap-anydpi-v26"
+
+          cover() {
+            convert "$SRC" -auto-orient \
+              -resize "$2x$2^" -gravity center \
+              -extent "$2x$2" "$1"
+          }
+
+          # Слои адаптивной иконки: фон — фото, передний план — прозрачный
+          for pair in "mdpi 108" "hdpi 162" "xhdpi 216" "xxhdpi 324" "xxxhdpi 432"; do
+            set -- $pair
+            dpi="$1"; size="$2"
+            cover "$RES/mipmap-$dpi/ic_launcher_background.png" "$size"
+            convert -size "${size}x${size}" xc:none \
+              png32:"$RES/mipmap-$dpi/ic_launcher_foreground.png"
+          done
+
+          # Обычные и круглые иконки для старых версий Android
+          for pair in "mdpi 48" "hdpi 72" "xhdpi 96" "xxhdpi 144" "xxxhdpi 192"; do
+            set -- $pair
+            dpi="$1"; size="$2"
+            cover "$RES/mipmap-$dpi/ic_launcher.png" "$size"
+            cp "$RES/mipmap-$dpi/ic_launcher.png" \
+               "$RES/mipmap-$dpi/ic_launcher_round.png"
+          done
+
+          printf '%s\n' \
+            '<?xml version="1.0" encoding="utf-8"?>' \
+            '<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">' \
+            '    <background android:drawable="@mipmap/ic_launcher_background"/>' \
+            '    <foreground android:drawable="@mipmap/ic_launcher_foreground"/>' \
+            '</adaptive-icon>' \
+            > "$RES/mipmap-anydpi-v26/ic_launcher.xml"
+
+          cp "$RES/mipmap-anydpi-v26/ic_launcher.xml" \
+             "$RES/mipmap-anydpi-v26/ic_launcher_round.xml"
+
+      - name: Сохранение иконок в репозиторий
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Иконки не изменились"
+          else
+            git commit -m "Сгенерирована адаптивная иконка приложения"
+            git push
+          fi
