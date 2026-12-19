@@ -10,7 +10,7 @@ import java.io.*
 import java.util.UUID
 import java.util.zip.*
 
-@Serializable
+@kotlinx.serialization.Serializable
 data class DiaryBackup(
     val version: Int = 1,
     val products: List<ProductEntity>,
