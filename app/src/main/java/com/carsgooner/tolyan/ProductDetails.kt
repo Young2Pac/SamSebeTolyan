@@ -1,5 +1,7 @@
 package com.carsgooner.tolyan
 
+import android.content.Intent
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -30,7 +32,8 @@ fun ProductDetails(
     onEdit: () -> Unit,
     onClose: () -> Unit
 ) {
-    val scope = rememberCoroutineScope()
+        val scope = rememberCoroutineScope()
+    val context = LocalContext.current
    val dark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
     val cat = categories.find { it.id == product.categoryId }
     var confirmDelete by remember { mutableStateOf(false) }
@@ -251,6 +254,12 @@ fun ProductDetails(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             fontSize = 13.sp
         )
+        Row(
+            Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Button(
+                onClick = onEdit,
 
         Row(
             Modifier.fillMaxWidth(),
