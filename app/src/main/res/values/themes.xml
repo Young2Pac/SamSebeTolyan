@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Основная светлая тема -->
+
+    <style name="Theme.SamSebeTolyan"
+        parent="android:style/Theme.Material.Light.NoActionBar">
+
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowActionBar">false</item>
+
+        <item name="android:windowBackground">
+            @color/background_light
+        </item>
+
+        <item name="android:colorBackground">
+            @color/background_light
+        </item>
+
+        <item name="android:colorPrimary">
+            @color/accent_light
+        </item>
+
+        <item name="android:colorPrimaryDark">
+            @color/primary_dark
+        </item>
+
+        <item name="android:colorAccent">
+            @color/accent_light
+        </item>
+
+        <item name="android:textColorPrimary">
+            @color/text_primary_light
+        </item>
+
+        <item name="android:textColorSecondary">
+            @color/text_secondary_light
+        </item>
+
+        <item name="android:statusBarColor">
+            @color/transparent
+        </item>
+
+        <item name="android:navigationBarColor">
+            @color/background_light
+        </item>
+
+        <item name="android:windowLightStatusBar">true</item>
+
+        <item name="android:windowLightNavigationBar">true</item>
+
+        <item name="android:windowDrawsSystemBarBackgrounds">
+            true
+        </item>
+
+        <item name="android:windowIsTranslucent">false</item>
+
+        <item name="android:windowDisablePreview">false</item>
+
+        <item name="android:fontFamily">sans-serif</item>
+
+    </style>
+
+    <!-- Тема экрана запуска -->
+
+    <style name="Theme.SamSebeTolyan.Starting"
+        parent="Theme.SplashScreen">
+
+        <item name="windowSplashScreenBackground">
+            @color/splash_background
+        </item>
+
+        <item name="windowSplashScreenAnimatedIcon">
+            @drawable/ic_launcher_foreground
+        </item>
+
+        <item name="windowSplashScreenAnimationDuration">
+            500
+        </item>
+
+        <item name="postSplashScreenTheme">
+            @style/Theme.SamSebeTolyan
+        </item>
+
+        <item name="android:statusBarColor">
+            @color/splash_background
+        </item>
+
+        <item name="android:navigationBarColor">
+            @color/splash_background
+        </item>
+
+        <item name="android:windowLightStatusBar">false</item>
+
+        <item name="android:windowLightNavigationBar">false</item>
+
+    </style>
+
+</resources>
