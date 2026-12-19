@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="app_name">Сам себе Толян</string>
+    <string name="app_tagline">Твой личный дневник вкусов</string>
+    <string name="brand_title">CARSGOONER ЛАБОРАТОРИЯ ТЕХНОЛОГИЙ 2027.</string>
+    <string name="brand_slogan">ТЕХНОЛОГИИ ДЛЯ ЖИЗНИ, ТЕХНОЛОГИИ ДЛЯ ЛЮДЕЙ.</string>
+    <string name="app_version">Версия %1$s</string>
+
+    <string name="nav_home">Дневник</string>
+    <string name="nav_categories">Разделы</string>
+    <string name="nav_favorites">Избранное</string>
+    <string name="nav_statistics">Статистика</string>
+    <string name="nav_settings">Настройки</string>
+
+    <string name="action_add">Добавить</string>
+    <string name="action_save">Сохранить</string>
+    <string name="action_cancel">Отмена</string>
+    <string name="action_delete">Удалить</string>
+    <string name="action_edit">Редактировать</string>
+    <string name="action_back">Назад</string>
+    <string name="action_close">Закрыть</string>
+    <string name="action_clear">Очистить</string>
+    <string name="action_confirm">Подтвердить</string>
+    <string name="action_retry">Повторить</string>
+    <string name="action_search">Поиск</string>
+    <string name="action_more">Другие действия</string>
+
+    <string name="search_hint">Название, бренд, комментарий…</string>
+    <string name="empty_diary_title">Здесь начинается твой дневник</string>
+    <string name="empty_diary_message">Добавь первый продукт, поставь оценку и сохрани впечатления.</string>
+    <string name="empty_search">Ничего не найдено. Попробуй изменить запрос или фильтры.</string>
+    <string name="empty_favorites">В избранном пока пусто</string>
+    <string name="select_product">Выбери продукт, чтобы посмотреть свою оценку и комментарий</string>
+
+    <string name="title_add_product">Добавить продукт</string>
+    <string name="title_edit_product">Редактировать продукт</string>
+    <string name="field_name">Название продукта</string>
+    <string name="field_brand">Бренд</string>
+    <string name="field_category">Категория</string>
+    <string name="field_rating">Оценка</string>
+    <string name="field_comment">Комментарий</string>
+    <string name="field_price">Цена, ₽</string>
+    <string name="field_store">Магазин</string>
+    <string name="field_date">Дата дегустации</string>
+    <string name="field_repurchase">Куплю ещё?</string>
+    <string name="field_favorite">В избранном</string>
+    <string name="name_required">Введи название продукта</string>
+    <string name="rating_value">%1$d / 10</string>
+    <string name="comment_hint">Что понравилось, что не понравилось, какой вкус?</string>
+
+    <string name="repurchase_yes">Куплю ещё</string>
+    <string name="repurchase_maybe">Подумаю</string>
+    <string name="repurchase_no">Больше не куплю</string>
+
+    <string name="photo_add">Добавить фото</string>
+    <string name="photo_take">Сделать фотографию</string>
+    <string name="photo_choose">Выбрать фотографию</string>
+    <string name="photo_replace">Заменить фотографию</string>
+    <string name="photo_remove">Удалить фотографию</string>
+    <string name="photo_description">Фотография продукта %1$s</string>
+
+    <string name="format_bold">Жирный</string>
+    <string name="format_italic">Курсив</string>
+    <string name="format_underline">Подчёркнутый</string>
+    <string name="format_green">Зелёный</string>
+    <string name="format_yellow">Жёлтый</string>
+    <string name="format_red">Красный</string>
+    <string name="format_blue">Голубой</string>
+    <string name="format_reset">Убрать форматирование</string>
+    <string name="format_select_text">Сначала выдели нужное слово или часть текста</string>
+
+    <string name="filter_all">Все</string>
+    <string name="filter_rating">По оценке</string>
+    <string name="filter_category">По категории</string>
+    <string name="filter_reset">Сбросить фильтры</string>
+    <string name="sort_title">Сортировка</string>
+    <string name="sort_newest">Сначала новые</string>
+    <string name="sort_oldest">Сначала старые</string>
+    <string name="sort_best">Сначала лучшие</string>
+    <string name="sort_worst">Сначала худшие</string>
+    <string name="sort_name">По алфавиту</string>
+    <string name="sort_price">Сначала дешевле</string>
+
+    <string name="category_add">Добавить категорию</string>
+    <string name="category_name">Название категории</string>
+
+    <string name="statistics_total">Всего продуктов</string>
+    <string name="statistics_average">Средняя оценка</string>
+    <string name="statistics_best">Лучшие продукты</string>
+    <string name="statistics_worst">Худшие продукты</string>
+    <string name="statistics_repurchase">Куплю повторно</string>
+
+    <string name="settings_theme">Оформление</string>
+    <string name="theme_system">Как в системе</string>
+    <string name="theme_light">Светлая тема</string>
+    <string name="theme_dark">Тёмная тема</string>
+    <string name="settings_auto_highlight">Автоматическая подсветка вкусов</string>
+    <string name="settings_backup">Резервное копирование</string>
+    <string name="settings_about">О приложении</string>
+    <string name="settings_clear_data">Удалить все данные</string>
+
+    <string name="backup_export">Создать резервную копию</string>
+    <string name="backup_import">Восстановить из файла</string>
+    <string name="backup_export_success">Резервная копия сохранена</string>
+    <string name="backup_import_success">Данные восстановлены</string>
+    <string name="backup_restore_warning">Восстановление заменит текущие данные. Сначала сохрани резервную копию своего дневника.</string>
+
+    <string name="delete_product_title">Удалить продукт?</string>
+    <string name="delete_product_message">Запись «%1$s» будет удалена вместе с её фотографией. Отменить удаление нельзя.</string>
+    <string name="clear_data_title">Удалить весь дневник?</string>
+    <string name="clear_data_message">Все записи, фотографии, категории и настройки будут удалены. Это действие нельзя отменить.</string>
+
+    <string name="error_save">Не удалось сохранить запись. Попробуй ещё раз.</string>
+    <string name="error_photo">Не удалось открыть фотографию. Попробуй выбрать другую.</string>
+    <string name="error_backup">Не удалось сохранить резервную копию.</string>
+    <string name="error_restore">Не удалось восстановить данные. Проверь файл резервной копии.</string>
+    <string name="loading">Загрузка…</string>
+    <string name="saved">Сохранено</string>
+
+</resources>
