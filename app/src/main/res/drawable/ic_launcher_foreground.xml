@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Основа дневника -->
+
+    <path
+        android:fillColor="#0B211B"
+        android:pathData="M37,29 L69,29
+            Q76,29 76,36
+            L76,76
+            Q76,83 69,83
+            L37,83
+            Q31,83 31,77
+            L31,35
+            Q31,29 37,29 Z" />
+
+    <!-- Обложка дневника -->
+
+    <path
+        android:fillColor="@color/icon_foreground"
+        android:pathData="M36,26 L68,26
+            Q75,26 75,33
+            L75,73
+            Q75,80 68,80
+            L36,80
+            Q30,80 30,74
+            L30,32
+            Q30,26 36,26 Z" />
+
+    <!-- Корешок дневника -->
+
+    <path
+        android:fillColor="#16AD8B"
+        android:pathData="M36,26 L40,26
+            L40,80 L36,80
+            Q30,80 30,74
+            L30,32
+            Q30,26 36,26 Z" />
+
+    <!-- Страница дневника -->
+
+    <path
+        android:fillColor="#12372E"
+        android:pathData="M45,32 L66,32
+            Q69,32 69,35
+            L69,71
+            Q69,74 66,74
+            L45,74
+            Q42,74 42,71
+            L42,35
+            Q42,32 45,32 Z" />
+
+    <!-- Кольца переплёта -->
+
+    <path
+        android:fillColor="@color/icon_detail"
+        android:pathData="M28,36 L35,36
+            Q37,36 37,38
+            Q37,40 35,40
+            L28,40
+            Q26,40 26,38
+            Q26,36 28,36 Z" />
+
+    <path
+        android:fillColor="@color/icon_detail"
+        android:pathData="M28,51 L35,51
+            Q37,51 37,53
+            Q37,55 35,55
+            L28,55
+            Q26,55 26,53
+            Q26,51 28,51 Z" />
+
+    <path
+        android:fillColor="@color/icon_detail"
+        android:pathData="M28,66 L35,66
+            Q37,66 37,68
+            Q37,70 35,70
+            L28,70
+            Q26,70 26,68
+            Q26,66 28,66 Z" />
+
+    <!-- Золотая звезда оценки -->
+
+    <path
+        android:fillColor="@color/gold"
+        android:pathData="M55.5,36
+            L58.7,42.5
+            L66,43.5
+            L60.7,48.6
+            L62,55.8
+            L55.5,52.4
+            L49,55.8
+            L50.3,48.6
+            L45,43.5
+            L52.3,42.5 Z" />
+
+    <!-- Строки комментария -->
+
+    <path
+        android:fillColor="@color/icon_detail"
+        android:pathData="M47,60 L64,60
+            Q65.5,60 65.5,61.5
+            Q65.5,63 64,63
+            L47,63
+            Q45.5,63 45.5,61.5
+            Q45.5,60 47,60 Z" />
+
+    <path
+        android:fillColor="#95DCC9"
+        android:pathData="M47,66 L59,66
+            Q60.5,66 60.5,67.5
+            Q60.5,69 59,69
+            L47,69
+            Q45.5,69 45.5,67.5
+            Q45.5,66 47,66 Z" />
+
+</vector>
