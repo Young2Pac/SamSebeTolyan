@@ -151,7 +151,7 @@ fun DiaryApp(
                 TopAppBar(
                     title = {
                         Text(
-                            if (tab == 0) "Сам себе Толян"
+                            if (tab == 0) "Тук Тук Толя"
                             else tabs[tab].first,
                             fontWeight = FontWeight.Bold
                         )
