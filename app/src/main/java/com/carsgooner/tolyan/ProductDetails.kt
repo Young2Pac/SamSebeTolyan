@@ -10,6 +10,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.*
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.*
@@ -30,9 +31,7 @@ fun ProductDetails(
     onClose: () -> Unit
 ) {
     val scope = rememberCoroutineScope()
-    val dark = MaterialTheme.colorScheme.surface.let {
-        androidx.compose.ui.graphics.luminance(it) < 0.5f
-    }
+   val dark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
     val cat = categories.find { it.id == product.categoryId }
     var confirmDelete by remember { mutableStateOf(false) }
 
