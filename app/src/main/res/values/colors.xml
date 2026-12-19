@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Основные цвета -->
+    <color name="primary">#35D6B0</color>
+    <color name="primary_dark">#00866B</color>
+    <color name="primary_light">#A2F5DD</color>
+
+    <color name="secondary">#83B4FF</color>
+    <color name="secondary_dark">#3868A8</color>
+    <color name="secondary_light">#D5E3FF</color>
+
+    <!-- Светлая тема -->
+    <color name="background_light">#F3F7F6</color>
+    <color name="surface_light">#FFFFFF</color>
+    <color name="surface_variant_light">#E5EEEB</color>
+    <color name="card_light">#FFFFFF</color>
+    <color name="text_primary_light">#17211F</color>
+    <color name="text_secondary_light">#526460</color>
+    <color name="divider_light">#D9E5E1</color>
+    <color name="accent_light">#006B54</color>
+
+    <!-- Тёмная тема -->
+    <color name="background_dark">#101412</color>
+    <color name="surface_dark">#181E1C</color>
+    <color name="surface_variant_dark">#26312E</color>
+    <color name="card_dark">#1C2421</color>
+    <color name="text_primary_dark">#EAF3EF</color>
+    <color name="text_secondary_dark">#A5B8B1</color>
+    <color name="divider_dark">#34443E</color>
+    <color name="accent_dark">#35D6B0</color>
+
+    <!-- Цвета оценок -->
+    <color name="rating_1">#E53935</color>
+    <color name="rating_2">#F45146</color>
+    <color name="rating_3">#FF7043</color>
+    <color name="rating_4">#FF9800</color>
+    <color name="rating_5">#FFB300</color>
+    <color name="rating_6">#D4C42E</color>
+    <color name="rating_7">#9CCC65</color>
+    <color name="rating_8">#66BB6A</color>
+    <color name="rating_9">#26C281</color>
+    <color name="rating_10">#00D6A0</color>
+
+    <!-- Повторная покупка -->
+    <color name="repurchase_yes">#21C98A</color>
+    <color name="repurchase_maybe">#FFB74D</color>
+    <color name="repurchase_no">#FF6363</color>
+
+    <!-- Форматирование комментариев -->
+    <color name="highlight_green_light">#007849</color>
+    <color name="highlight_red_light">#C62828</color>
+    <color name="highlight_yellow_light">#946000</color>
+    <color name="highlight_blue_light">#1565C0</color>
+
+    <color name="highlight_green_dark">#69EBA5</color>
+    <color name="highlight_red_dark">#FF8080</color>
+    <color name="highlight_yellow_dark">#FFD966</color>
+    <color name="highlight_blue_dark">#82C4FF</color>
+
+    <!-- Дополнительные цвета -->
+    <color name="favorite">#FF647C</color>
+    <color name="gold">#FFD166</color>
+    <color name="success">#28C98B</color>
+    <color name="warning">#FFB547</color>
+    <color name="error">#FF5C64</color>
+    <color name="info">#71ADFF</color>
+
+    <!-- Иконка приложения -->
+    <color name="icon_background">#102C25</color>
+    <color name="icon_foreground">#42E8BD</color>
+    <color name="icon_detail">#F0FFF9</color>
+
+    <!-- Загрузочный экран -->
+    <color name="splash_background">#101A17</color>
+    <color name="splash_accent">#35D6B0</color>
+
+    <!-- Фирменное оформление -->
+    <color name="brand_primary">#35D6B0</color>
+    <color name="brand_secondary">#91AAA2</color>
+
+    <!-- Системные цвета -->
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="transparent">#00000000</color>
+    <color name="overlay">#99000000</color>
+
+</resources>
